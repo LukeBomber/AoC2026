@@ -45,10 +45,13 @@ executable AoC26
         unordered-containers,
         hashmap,
         sort,
-        containers
+        containers,
+        array,
+        unordered-containers
     other-modules:
         Day1
         Day2
+        Day3
     -- Directories containing source files.
     hs-source-dirs:   app
 
