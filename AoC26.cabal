@@ -45,7 +45,7 @@ executable AoC26
         unordered-containers,
         hashmap,
         sort,
-        nri-prelude
+        containers
     other-modules:
         Day1
         Day2

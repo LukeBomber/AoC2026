@@ -1,13 +1,15 @@
-module Day1 where
+module Day2 where
 
-import qualified Dict 
+import qualified Data.Map as M
+import qualified Data.Sort as S
+import Data.Maybe
 
-solve = part1
+solve :: String -> (Int,[Int])
+solve = part2
 
-
-dict :: Dict Char Int 
+dict :: M.Map Char Int 
 dict =
-  Dict.fromList 
+  M.fromList 
     [
       ('r', 0),
       ('o', 1),
@@ -17,6 +19,24 @@ dict =
       ('v', 5)
     ]
 
-part1 :: String -> Int 
+part1 :: String -> (Int,[Int])
 part1 input = 
-  let input = map (\x -> fromJust $ get x dict)
+  let inputInt = map (\x -> fromJust $ M.lookup x dict) input 
+  in 
+    (fst $ foldl (\(sums, latest) next -> 
+    (sums + 1 +
+    (next - (latest + 1)) `mod` 6
+    ,next)
+  ) (0,0) inputInt,inputInt)
+
+
+part2 :: String -> (Int,[Int])
+part2 input = 
+  let dictn = M.insert 'r' 6 dict in
+  let inputInt = reverse $ S.sort $ map (\x -> fromJust $ M.lookup x dictn) input
+  in 
+    (fst $ foldl (\(sums, latest) next -> 
+    (sums + 1 +
+    (next - (latest + 1)) `mod` 6
+    ,next)
+  ) (0,0) inputInt,inputInt)
